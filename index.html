@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عداد تنازلي</title>
+<style>
+body { font-family: Arial, sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; background:#f9f9f9; }
+.box { text-align:center; background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+.timer { display:flex; gap:10px; justify-content:center; margin-top:15px; }
+.unit { min-width:60px; background:#eee; padding:10px; border-radius:6px; }
+.num { font-size:22px; font-weight:bold; }
+.label { font-size:12px; color:#555; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>العد التنازلي حتى 20-8-2026</h2>
+<div class="timer">
+<div class="unit"><span id="days" class="num">--</span><span class="label">أيام</span></div>
+<div class="unit"><span id="hours" class="num">--</span><span class="label">ساعات</span></div>
+<div class="unit"><span id="minutes" class="num">--</span><span class="label">دقائق</span></div>
+<div class="unit"><span id="seconds" class="num">--</span><span class="label">ثواني</span></div>
+</div>
+</div>
+<script>
+const target = new Date('2026-08-20T00:00:00+03:00');
+function update() {
+  const now = new Date();
+  let diff = Math.floor((target - now) / 1000);
+  if(diff<0) diff=0;
+  const days=Math.floor(diff/86400); diff-=days*86400;
+  const hours=Math.floor(diff/3600); diff-=hours*3600;
+  const minutes=Math.floor(diff/60); const seconds=diff-minutes*60;
+  document.getElementById('days').textContent=days;
+  document.getElementById('hours').textContent=hours.toString().padStart(2,'0');
+  document.getElementById('minutes').textContent=minutes.toString().padStart(2,'0');
+  document.getElementById('seconds').textContent=seconds.toString().padStart(2,'0');
+}
+setInterval(update,1000); update();
+</script>
+</body>
+</html>
